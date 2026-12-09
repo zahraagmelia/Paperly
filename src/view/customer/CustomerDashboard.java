@@ -1,4 +1,3 @@
-
 package view.customer;
 
 import model.Customer;
@@ -7,6 +6,10 @@ import model.Transaction;
 import model.CartItem;
 import repository.ProductRepository;
 import repository.TransactionRepository;
+import payment.PaymentMethod;
+import payment.TransferBankPayment;
+import payment.EWalletPayment;
+import payment.CODPayment;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -409,57 +412,83 @@ public class CustomerDashboard extends JFrame {
     }
 
     private void checkout() {
-        String[] metode = {
-            "Transfer Bank",
-            "E-Wallet",
-            "COD"
-        };
-
-        String pembayaran = (String) JOptionPane.showInputDialog(
-            this,
-            "Pilih metode pembayaran:",
-            "Checkout",
-            JOptionPane.QUESTION_MESSAGE,
-            null,
-            metode,
-            metode[0]
-        );
-
-        if (pembayaran == null) return;
-
-        int konfirmasi = JOptionPane.showConfirmDialog(
-            this,
-            "Lanjutkan checkout?",
-            "Konfirmasi Pesanan",
-            JOptionPane.YES_NO_OPTION
-        );
-
-        if (konfirmasi != JOptionPane.YES_OPTION) return;
-
-        try {
-            transactionRepository.checkout(
-                customer.getIdCustomer(),
-                cart,
-                pembayaran
-            );
-
-            cart.clear();
-            updateCartLabel();
-
-            JOptionPane.showMessageDialog(
-                this,
-                "Pesanan berhasil dibuat!\nMenunggu persetujuan Admin."
-            );
-
-            loadProducts();
-
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(
-                this,
-                "Checkout gagal: " + e.getMessage()
-            );
-        }
+     if (cart.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "Keranjang masih kosong!");
+        return;
     }
+
+    String[] metode = {
+        "Transfer Bank",
+        "E-Wallet",
+        "COD"
+    };
+
+    String pembayaran = (String) JOptionPane.showInputDialog(
+        this,
+        "Pilih metode pembayaran:",
+        "Checkout",
+        JOptionPane.QUESTION_MESSAGE,
+        null,
+        metode,
+        metode[0]
+    );
+
+    if (pembayaran == null) return;
+
+    PaymentMethod paymentMethod;
+
+    switch (pembayaran) {
+        case "Transfer Bank":
+            paymentMethod = new TransferBankPayment();
+            break;
+        case "E-Wallet":
+            paymentMethod = new EWalletPayment();
+            break;
+        case "COD":
+            paymentMethod = new CODPayment();
+            break;
+        default:
+            return;
+    }
+
+    double total = 0;
+    for (CartItem item : cart) {
+        total += item.getSubtotal();
+    }
+
+    int konfirmasi = JOptionPane.showConfirmDialog(
+        this,
+        paymentMethod.prosesPembayaran(total) + "\n\nLanjutkan checkout?",
+        "Konfirmasi Pesanan",
+        JOptionPane.YES_NO_OPTION
+    );
+
+    if (konfirmasi != JOptionPane.YES_OPTION) return;
+
+    try {
+        transactionRepository.checkout(
+            customer.getIdCustomer(),
+            cart,
+            paymentMethod.getNamaMetode()
+        );
+
+        cart.clear();
+        updateCartLabel();
+
+        JOptionPane.showMessageDialog(
+            this,
+            "Pesanan berhasil dibuat!\nMenunggu persetujuan Admin."
+        );
+
+        loadProducts();
+
+    } catch (SQLException e) {
+        JOptionPane.showMessageDialog(
+            this,
+            "Checkout gagal: " + e.getMessage()
+        );
+    }
+}
 
     private void showHistory() {
         try {
