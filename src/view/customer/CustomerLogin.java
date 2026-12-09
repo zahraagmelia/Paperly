@@ -16,21 +16,36 @@ public class CustomerLogin extends JFrame {
         customerRepository = new CustomerRepository();
 
         setTitle("Paperly - Login Customer");
-        setSize(400, 300);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(450, 380);
+	setLocationRelativeTo(null);
+	setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+	getContentPane().setBackground(new Color(248, 245, 236));
 
         JPanel panel = new JPanel(new GridLayout(5, 1, 10, 10));
-        panel.setBorder(BorderFactory.createEmptyBorder(20, 30, 20, 30));
+	panel.setBackground(Color.WHITE);
+	panel.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createLineBorder(new Color(225, 229, 217)),
+        BorderFactory.createEmptyBorder(25, 35, 25, 35)
+	));
 
         JLabel title = new JLabel("LOGIN CUSTOMER", SwingConstants.CENTER);
-        title.setFont(new Font("Arial", Font.BOLD, 20));
+	title.setFont(new Font("SansSerif", Font.BOLD, 20));
+	title.setForeground(new Color(52, 78, 65));
 
-        usernameField = new JTextField();
-        passwordField = new JPasswordField();
+	usernameField = new JTextField();
+	passwordField = new JPasswordField();
+
 
         JButton loginButton = new JButton("Login");
         JButton registerButton = new JButton("Daftar Akun");
+	loginButton.setBackground(new Color(52, 78, 65));
+	loginButton.setForeground(Color.WHITE);
+	loginButton.setFocusPainted(false);
+
+	registerButton.setBackground(new Color(143, 175, 145));
+	registerButton.setForeground(new Color(52, 78, 65));
+	registerButton.setFocusPainted(false);
 
         panel.add(title);
         panel.add(new JLabel("Username:"));
@@ -39,8 +54,10 @@ public class CustomerLogin extends JFrame {
         panel.add(passwordField);
 
         JPanel buttonPanel = new JPanel();
-        buttonPanel.add(loginButton);
-        buttonPanel.add(registerButton);
+	buttonPanel.setBackground(new Color(248, 245, 236));
+	buttonPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 20, 10));
+	buttonPanel.add(loginButton);
+	buttonPanel.add(registerButton);
 
         add(panel, BorderLayout.CENTER);
         add(buttonPanel, BorderLayout.SOUTH);
