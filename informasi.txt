@@ -1,0 +1,34 @@
+INFORMASI PROYEK PAPERLY
+
+Nama Aplikasi: Paperly
+Tagline: Your Everyday Stationery Store
+Bahasa Pemrograman: Java
+GUI: Java Swing
+Database: SQLite
+Library Database: SQLite JDBC
+
+INFORMASI DATABASE
+Nama Database: paperly.db
+Lokasi Database: folder database/paperly.db
+
+Database digunakan untuk menyimpan:
+1. Data Admin
+2. Data Customer
+3. Data Produk
+4. Data Transaksi
+5. Detail Transaksi
+
+INFORMASI GITHUB
+Repository:
+https://github.com/zahraagmelia/Paperly.git
+
+Branch:
+master
+
+Cara Menjalankan Program:
+1. Buka terminal pada folder utama Paperly.
+2. Compile seluruh source code.
+3. Jalankan class Main.
+
+Catatan:
+File database akan dibuat pada folder database ketika aplikasi dijalankan. Pastikan library SQLite JDBC tersedia pada folder lib.
