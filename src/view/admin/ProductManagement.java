@@ -59,6 +59,20 @@ public class ProductManagement extends JFrame {
         tableModel = new DefaultTableModel(columns, 0);
         productTable = new JTable(tableModel);
 
+productTable.getSelectionModel().addListSelectionListener(e -> {
+    if (!e.getValueIsAdjusting()) {
+        int row = productTable.getSelectedRow();
+
+        if (row != -1) {
+            nameField.setText(tableModel.getValueAt(row, 1).toString());
+            priceField.setText(tableModel.getValueAt(row, 2).toString());
+            stockField.setText(tableModel.getValueAt(row, 3).toString());
+            categoryField.setText(tableModel.getValueAt(row, 4).toString());
+        }
+    }
+});
+
+
         JPanel bottomPanel = new JPanel();
         bottomPanel.add(deleteButton);
 
