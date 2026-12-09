@@ -21,33 +21,63 @@ public class ProductManagement extends JFrame {
         repository = new ProductRepository();
 
         setTitle("Paperly - Kelola Produk");
-        setSize(800, 500);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLocationRelativeTo(null);
+setSize(950, 650);
+setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+setLocationRelativeTo(null);
+getContentPane().setBackground(new Color(248, 245, 236));
 
         JPanel formPanel = new JPanel(new GridLayout(5, 2, 10, 10));
-        formPanel.setBorder(BorderFactory.createEmptyBorder(15, 20, 15, 20));
+        formPanel.setBackground(Color.WHITE);
+formPanel.setBorder(BorderFactory.createCompoundBorder(
+    BorderFactory.createLineBorder(new Color(225, 229, 217)),
+    BorderFactory.createEmptyBorder(20, 25, 20, 25)
+));
 
         nameField = new JTextField();
         priceField = new JTextField();
         stockField = new JTextField();
         categoryField = new JTextField();
 
-        formPanel.add(new JLabel("Nama Produk:"));
-        formPanel.add(nameField);
+        JLabel nameLabel = new JLabel("Nama Produk:");
+nameLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
+nameLabel.setForeground(new Color(52, 78, 65));
+formPanel.add(nameLabel);
+formPanel.add(nameField);
 
-        formPanel.add(new JLabel("Harga:"));
-        formPanel.add(priceField);
+        JLabel priceLabel = new JLabel("Harga:");
+priceLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
+priceLabel.setForeground(new Color(52, 78, 65));
+formPanel.add(priceLabel);
+formPanel.add(priceField);
 
-        formPanel.add(new JLabel("Stok:"));
-        formPanel.add(stockField);
+        JLabel stockLabel = new JLabel("Stok:");
+stockLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
+stockLabel.setForeground(new Color(52, 78, 65));
+formPanel.add(stockLabel);
+formPanel.add(stockField);
 
-        formPanel.add(new JLabel("Kategori:"));
-        formPanel.add(categoryField);
+        JLabel categoryLabel = new JLabel("Kategori:");
+categoryLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
+categoryLabel.setForeground(new Color(52, 78, 65));
+formPanel.add(categoryLabel);
+formPanel.add(categoryField);
 
         JButton addButton = new JButton("Tambah");
         JButton editButton = new JButton("Edit");
         JButton deleteButton = new JButton("Hapus");
+
+addButton.setBackground(new Color(143, 175, 145));
+addButton.setForeground(new Color(52, 78, 65));
+addButton.setFocusPainted(false);
+
+editButton.setBackground(new Color(52, 78, 65));
+editButton.setForeground(Color.WHITE);
+editButton.setFocusPainted(false);
+
+deleteButton.setBackground(new Color(184, 105, 95));
+deleteButton.setForeground(Color.WHITE);
+deleteButton.setFocusPainted(false);
+
 
         formPanel.add(addButton);
         formPanel.add(editButton);
@@ -58,6 +88,20 @@ public class ProductManagement extends JFrame {
 
         tableModel = new DefaultTableModel(columns, 0);
         productTable = new JTable(tableModel);
+
+productTable.setRowHeight(30);
+productTable.setFont(new Font("SansSerif", Font.PLAIN, 13));
+productTable.setForeground(new Color(52, 78, 65));
+productTable.setGridColor(new Color(230, 232, 222));
+productTable.setSelectionBackground(new Color(210, 226, 207));
+productTable.setSelectionForeground(new Color(52, 78, 65));
+
+productTable.getTableHeader().setBackground(new Color(143, 175, 145));
+productTable.getTableHeader().setForeground(Color.WHITE);
+productTable.getTableHeader().setFont(
+    new Font("SansSerif", Font.BOLD, 13)
+);
+productTable.getTableHeader().setPreferredSize(new Dimension(0, 38));
 
 productTable.getSelectionModel().addListSelectionListener(e -> {
     if (!e.getValueIsAdjusting()) {
