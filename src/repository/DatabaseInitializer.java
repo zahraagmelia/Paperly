@@ -17,6 +17,15 @@ public class DatabaseInitializer {
                 )
                 """;
 
+String customerTable = """
+        CREATE TABLE IF NOT EXISTS customers (
+            id_customer INTEGER PRIMARY KEY AUTOINCREMENT,
+            username TEXT NOT NULL UNIQUE,
+            password TEXT NOT NULL,
+            nama_customer TEXT NOT NULL
+        )
+        """;
+
         String productTable = """
                 CREATE TABLE IF NOT EXISTS products (
                     id_produk INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -38,12 +47,24 @@ public class DatabaseInitializer {
                 )
                 """;
 
+String transactionDetailTable = """
+        CREATE TABLE IF NOT EXISTS transaction_details (
+            id_detail INTEGER PRIMARY KEY AUTOINCREMENT,
+            id_transaksi INTEGER NOT NULL,
+            id_produk INTEGER NOT NULL,
+            jumlah INTEGER NOT NULL,
+            harga REAL NOT NULL
+        )
+        """;
+
         try (Connection connection = DatabaseConnection.getConnection();
              Statement statement = connection.createStatement()) {
 
             statement.execute(adminTable);
+statement.execute(customerTable);
             statement.execute(productTable);
             statement.execute(transactionTable);
+statement.execute(transactionDetailTable);
 
             System.out.println("Database Paperly berhasil dibuat!");
 
