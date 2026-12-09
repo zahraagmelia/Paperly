@@ -17,20 +17,35 @@ public class AdminLogin extends JFrame {
         adminRepository = new AdminRepository();
 
         setTitle("Paperly - Admin Login");
-        setSize(400, 300);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setSize(450, 350);
+	setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+	setLocationRelativeTo(null);
+
+	getContentPane().setBackground(new Color(248, 245, 236));
 
         JPanel panel = new JPanel(new GridLayout(4, 1, 10, 10));
-        panel.setBorder(BorderFactory.createEmptyBorder(25, 30, 25, 30));
+	panel.setBackground(Color.WHITE);
+	panel.setBorder(BorderFactory.createCompoundBorder(
+        BorderFactory.createLineBorder(new Color(225, 229, 217)),
+        BorderFactory.createEmptyBorder(30, 35, 30, 35)
+	));
 
         JLabel title = new JLabel("PAPERLY ADMIN LOGIN");
-        title.setHorizontalAlignment(JLabel.CENTER);
+	title.setHorizontalAlignment(JLabel.CENTER);
+	title.setFont(new Font("SansSerif", Font.BOLD, 20));
+	title.setForeground(new Color(52, 78, 65));
 
         usernameField = new JTextField();
-        passwordField = new JPasswordField();
+	usernameField.setBorder(BorderFactory.createTitledBorder("Username"));
+
+	passwordField = new JPasswordField();
+	passwordField.setBorder(BorderFactory.createTitledBorder("Password"));
 
         JButton loginButton = new JButton("Login");
+	loginButton.setBackground(new Color(52, 78, 65));
+	loginButton.setForeground(Color.WHITE);
+	loginButton.setFont(new Font("SansSerif", Font.BOLD, 14));
+	loginButton.setFocusPainted(false);
 
         panel.add(title);
         panel.add(usernameField);
