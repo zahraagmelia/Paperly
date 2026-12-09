@@ -20,13 +20,17 @@ public class TransactionManagement extends JFrame {
         repository = new TransactionRepository();
 
         setTitle("Paperly - Kelola Transaksi");
-        setSize(850, 500);
-        setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
-        setLocationRelativeTo(null);
+        setSize(950, 600);
+setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+setLocationRelativeTo(null);
+
+getContentPane().setBackground(new Color(248, 245, 236));
 
         JLabel title = new JLabel("KELOLA TRANSAKSI PAPERLY");
-        title.setFont(new Font("Arial", Font.BOLD, 22));
-        title.setHorizontalAlignment(JLabel.CENTER);
+title.setFont(new Font("SansSerif", Font.BOLD, 22));
+title.setForeground(new Color(52, 78, 65));
+title.setHorizontalAlignment(JLabel.CENTER);
+title.setBorder(BorderFactory.createEmptyBorder(20, 10, 20, 10));
 
         String[] columns = {
             "ID Transaksi", "ID Customer", "Tanggal",
@@ -41,13 +45,35 @@ public class TransactionManagement extends JFrame {
         };
 
         transactionTable = new JTable(tableModel);
+transactionTable.setRowHeight(30);
+transactionTable.setFont(new Font("SansSerif", Font.PLAIN, 13));
+transactionTable.setForeground(new Color(52, 78, 65));
+transactionTable.setGridColor(new Color(230, 232, 222));
+transactionTable.setSelectionBackground(new Color(210, 226, 207));
+transactionTable.setSelectionForeground(new Color(52, 78, 65));
+
+transactionTable.getTableHeader().setBackground(new Color(143, 175, 145));
+transactionTable.getTableHeader().setForeground(Color.WHITE);
+transactionTable.getTableHeader().setFont(
+        new Font("SansSerif", Font.BOLD, 13)
+);
+transactionTable.getTableHeader().setPreferredSize(new Dimension(0, 38));
 
         JButton refreshButton = new JButton("Refresh");
         JButton acceptButton = new JButton("Terima Transaksi");
+	refreshButton.setBackground(new Color(143, 175, 145));
+	refreshButton.setForeground(new Color(52, 78, 65));
+	refreshButton.setFocusPainted(false);
+
+	acceptButton.setBackground(new Color(52, 78, 65));
+	acceptButton.setForeground(Color.WHITE);
+	acceptButton.setFocusPainted(false);
 
         JPanel buttonPanel = new JPanel();
-        buttonPanel.add(refreshButton);
-        buttonPanel.add(acceptButton);
+        buttonPanel.setBackground(new Color(248, 245, 236));
+	buttonPanel.setBorder(BorderFactory.createEmptyBorder(12, 10, 18, 10));
+	buttonPanel.add(refreshButton);
+	buttonPanel.add(acceptButton);
 
         add(title, BorderLayout.NORTH);
         add(new JScrollPane(transactionTable), BorderLayout.CENTER);
