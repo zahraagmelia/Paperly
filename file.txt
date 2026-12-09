@@ -1,0 +1,20 @@
+DAFTAR PRODUK PAPERLY
+Your Everyday Stationery Store
+
+1. Nama Produk: Buku Tulis
+   Kategori: Buku
+   Harga: Rp5.000
+   Stok: 50
+
+2. Nama Produk: Pulpen
+   Kategori: Alat Tulis
+   Harga: Rp2.500
+   Stok: 100
+
+3. Nama Produk: Penghapus
+   Kategori: Alat tulis
+   Harga: Rp1.500
+   Stok: 200
+
+Keterangan:
+Daftar ini berisi produk yang dijual pada aplikasi Paperly. Data produk dapat dikelola oleh Admin melalui fitur Kelola Produk.
