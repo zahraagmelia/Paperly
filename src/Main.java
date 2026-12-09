@@ -1,10 +1,23 @@
+
+import javax.swing.SwingUtilities;
+import view.admin.AdminLogin;
+import repository.DatabaseInitializer;
+import repository.AdminRepository;
+
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("================================");
-        System.out.println("       WELCOME TO PAPERLY       ");
-        System.out.println("  Your Everyday Stationery Store");
-        System.out.println("================================");
-    }
 
+        // Membuat tabel database
+        DatabaseInitializer.createTables();
+
+        // Membuat akun admin default
+        AdminRepository adminRepository = new AdminRepository();
+        adminRepository.createDefaultAdmin();
+
+        // Membuka halaman login
+        SwingUtilities.invokeLater(() -> {
+            new AdminLogin().setVisible(true);
+        });
+    }
 }
